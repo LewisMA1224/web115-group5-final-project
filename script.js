@@ -5,6 +5,7 @@ const sceneTitle = document.getElementById("scene-title");
 const storyText = document.getElementById("story-text");
 const choicesContainer = document.getElementById("choices");
 const restartButton = document.getElementById("restart-btn");
+const sceneImage = document.getElementById("scene-image");
 
 // Track whether the player has found the code card.
 let hasCodeCard = false;
@@ -164,11 +165,41 @@ const scenes = {
     }
 };
 
+// Match every scene to one of the four illustrations.
+const sceneImages = {
+    opening: "beach",
+    inland: "community",
+    supplies: "community",
+    offer: "community",
+    guide: "community",
+    leader: "community",
+    beach: "beach",
+    shelter: "beach",
+    beacon: "beacon",
+    codeCard: "beacon",
+    codeEntry: "beacon",
+    signal: "beacon",
+    rescue: "rescue"
+};
+
+// Describe what each illustration shows.
+const imageDescriptions = {
+    beach: "Plane wreckage and emergency supplies on a tropical beach.",
+    community: "Island residents sharing supplies and rebuilding their community.",
+    beacon: "A weathered distress beacon with a keypad and antenna beside the ocean.",
+    rescue: "A survivor waving toward an approaching rescue helicopter."
+};
+
 // Display the selected scene.
 function showScene(sceneId) {
     const scene = scenes[sceneId];
 
-    // Finding the card changes the player's game state.
+    // Change the image and its description.
+    const imageName = sceneImages[sceneId];
+    sceneImage.src = "images/" + imageName + ".png";
+    sceneImage.alt = imageDescriptions[imageName];
+
+    // Remember when the player finds the code card.
     if (sceneId === "shelter") {
         hasCodeCard = true;
     }
@@ -176,15 +207,14 @@ function showScene(sceneId) {
     sceneTitle.textContent = scene.title;
     storyText.textContent = scene.text;
 
-    // Clear the previous buttons and any old code form.
+    // Remove the previous choices and form.
     choicesContainer.replaceChildren();
 
-    // Only the code-entry scene needs an input form.
     if (sceneId === "codeEntry") {
         createCodeForm();
     }
 
-    // Loop through the choices and create a button for each.
+    // Create this scene's choice buttons.
     scene.choices.forEach(function(choice) {
         const button = document.createElement("button");
 
@@ -198,10 +228,10 @@ function showScene(sceneId) {
         choicesContainer.appendChild(button);
     });
 
-    // Move keyboard focus to the new scene heading.
     sceneTitle.tabIndex = -1;
     sceneTitle.focus();
 }
+
 
 // Create the beacon's code-entry form.
 function createCodeForm() {

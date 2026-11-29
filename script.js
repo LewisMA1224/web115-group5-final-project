@@ -5,6 +5,7 @@ const sceneTitle = document.getElementById("scene-title");
 const storyText = document.getElementById("story-text");
 const choicesContainer = document.getElementById("choices");
 const restartButton = document.getElementById("restart-btn");
+const sceneImage = document.getElementById("scene-image");
 
 // Track whether the player has found the code card.
 let hasCodeCard = false;
@@ -164,9 +165,51 @@ const scenes = {
     }
 };
 
+// Match every scene to one of the four illustrations.
+const sceneImages = {
+    opening: "beach",
+    inland: "community",
+    supplies: "community",
+    offer: "community",
+    guide: "community",
+    leader: "community",
+    beach: "beach",
+    shelter: "beach",
+    beacon: "beacon",
+    codeCard: "beacon",
+    codeEntry: "beacon",
+    signal: "beacon",
+    rescue: "rescue"
+};
+
+// Describe what each illustration shows.
+const imageDescriptions = {
+    beach: "Plane wreckage and emergency supplies on a tropical beach.",
+    community: "Island residents sharing supplies and rebuilding their community.",
+    beacon: "A weathered distress beacon with a keypad and antenna beside the ocean.",
+    rescue: "A survivor waving toward an approaching rescue helicopter."
+};
+
 // Display the selected scene.
 function showScene(sceneId) {
     const scene = scenes[sceneId];
+
+    function showScene(sceneId) {
+    const scene = scenes[sceneId];
+
+    // Change the image and its description for this scene.
+    const imageName = sceneImages[sceneId];
+
+    sceneImage.src = "images/" + imageName + ".png";
+    sceneImage.alt = imageDescriptions[imageName];
+
+    // Finding the card changes the player's game state.
+    if (sceneId === "shelter") {
+        hasCodeCard = true;
+    }
+
+    sceneTitle.textContent = scene.title;
+    storyText.textContent = scene.text;
 
     // Finding the card changes the player's game state.
     if (sceneId === "shelter") {

@@ -194,16 +194,12 @@ const imageDescriptions = {
 function showScene(sceneId) {
     const scene = scenes[sceneId];
 
-    function showScene(sceneId) {
-    const scene = scenes[sceneId];
-
-    // Change the image and its description for this scene.
+    // Change the image and its description.
     const imageName = sceneImages[sceneId];
-
     sceneImage.src = "images/" + imageName + ".png";
     sceneImage.alt = imageDescriptions[imageName];
 
-    // Finding the card changes the player's game state.
+    // Remember when the player finds the code card.
     if (sceneId === "shelter") {
         hasCodeCard = true;
     }
@@ -211,23 +207,14 @@ function showScene(sceneId) {
     sceneTitle.textContent = scene.title;
     storyText.textContent = scene.text;
 
-    // Finding the card changes the player's game state.
-    if (sceneId === "shelter") {
-        hasCodeCard = true;
-    }
-
-    sceneTitle.textContent = scene.title;
-    storyText.textContent = scene.text;
-
-    // Clear the previous buttons and any old code form.
+    // Remove the previous choices and form.
     choicesContainer.replaceChildren();
 
-    // Only the code-entry scene needs an input form.
     if (sceneId === "codeEntry") {
         createCodeForm();
     }
 
-    // Loop through the choices and create a button for each.
+    // Create this scene's choice buttons.
     scene.choices.forEach(function(choice) {
         const button = document.createElement("button");
 
@@ -241,10 +228,10 @@ function showScene(sceneId) {
         choicesContainer.appendChild(button);
     });
 
-    // Move keyboard focus to the new scene heading.
     sceneTitle.tabIndex = -1;
     sceneTitle.focus();
 }
+
 
 // Create the beacon's code-entry form.
 function createCodeForm() {

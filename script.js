@@ -6,6 +6,8 @@ const storyText = document.getElementById("story-text");
 const choicesContainer = document.getElementById("choices");
 const restartButton = document.getElementById("restart-btn");
 const sceneImage = document.getElementById("scene-image");
+const inventoryList = document.getElementById("inventory-list");
+const inventoryDetail = document.getElementById("inventory-detail");
 
 // Track whether the player has found the code card.
 let hasCodeCard = false;
@@ -190,6 +192,38 @@ const imageDescriptions = {
     rescue: "A survivor waving toward an approaching rescue helicopter."
 };
 
+
+// Inventory display
+function renderInventory() {
+    if (!inventoryList || !inventoryDetail) {
+        return;
+    }
+
+    inventoryList.replaceChildren();
+    inventoryDetail.textContent = "";
+
+    if (!hasCodeCard) {
+        const emptyMessage = document.createElement("li");
+        emptyMessage.textContent = "No items collected yet.";
+        inventoryList.appendChild(emptyMessage);
+        return;
+    }
+
+    const item = document.createElement("li");
+    const viewCardButton = document.createElement("button");
+
+    viewCardButton.type = "button";
+    viewCardButton.textContent = "View Code Card";
+
+    viewCardButton.addEventListener("click", function() {
+        inventoryDetail.textContent =
+            "DISTRESS BEACON card — Activation code: " + beaconCode;
+    });
+
+    item.appendChild(viewCardButton);
+    inventoryList.appendChild(item);
+}
+
 // Display the selected scene.
 function showScene(sceneId) {
     const scene = scenes[sceneId];
@@ -203,6 +237,7 @@ function showScene(sceneId) {
     if (sceneId === "shelter") {
         hasCodeCard = true;
     }
+    renderInventory();
 
     sceneTitle.textContent = scene.title;
     storyText.textContent = scene.text;
@@ -288,6 +323,7 @@ function createCodeForm() {
 // Restart both the story and the player's collected clue.
 function restartGame() {
     hasCodeCard = false;
+    renderInventory();
     showScene("opening");
 }
 

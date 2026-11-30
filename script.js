@@ -320,8 +320,16 @@ function createCodeForm() {
     choicesContainer.appendChild(form);
 }
 
-// Restart both the story and the player's collected clue.
+// Restart both the story and the player's collected clue after confirmation.
 function restartGame() {
+    const confirmed = window.confirm(
+        "Are you sure you want to restart the story? Your current progress will be lost."
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
     hasCodeCard = false;
     renderInventory();
     showScene("opening");

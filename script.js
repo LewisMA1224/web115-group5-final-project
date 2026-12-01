@@ -7,6 +7,9 @@ const paragraph2 = document.getElementById("paragraph2");
 const paragraph3 = document.getElementById("paragraph3");
 const choicesContainer = document.getElementById("choices");
 const restartButton = document.getElementById("restart-btn");
+const saveButton = document.getElementById("save-btn");
+const loadButton = document.getElementById("load-btn");
+const saveMessage = document.getElementById("save-message");
 const sceneImage = document.getElementById("scene-image");
 const inventoryList = document.getElementById("inventory-list");
 const inventoryDetail = document.getElementById("inventory-detail");
@@ -55,7 +58,53 @@ class GameState {
 
     reset() {
         this.hasCodeCard = false;
+        this.currentScene = "opening";
     }
+    save() {
+    const progress = {
+        currentScene: this.currentScene,
+        hasCodeCard: this.hasCodeCard
+    };
+
+    try {
+        localStorage.setItem(
+            "islandSurvivalSave",
+            JSON.stringify(progress)
+        );
+
+        return true;
+
+    } catch (error) {
+        console.warn("Could not save progress:", error);
+        return false;
+    }
+}
+
+load() {
+    try {
+        const json = localStorage.getItem("islandSurvivalSave");
+
+        if (json === null) {
+            return false;
+        }
+
+        const progress = JSON.parse(json);
+
+        if (!Object.hasOwn(scenes, progress.currentScene) ||
+            typeof progress.hasCodeCard !== "boolean") {
+            return false;
+        }
+
+        this.currentScene = progress.currentScene;
+        this.hasCodeCard = progress.hasCodeCard;
+
+        return true;
+
+    } catch (error) {
+        console.warn("Could not load saved progress:", error);
+        return false;
+    }
+}
 }
 
 const gameState = new GameState();
@@ -511,6 +560,23 @@ function restartGame() {
 }
 
 restartButton.addEventListener("click", restartGame);
+
+saveButton.addEventListener("click", function() {
+    if (gameState.save()) {
+        saveMessage.textContent = "Progress saved successfully!";
+    } else {
+        saveMessage.textContent = "Could not save progress.";
+    }
+});
+
+loadButton.addEventListener("click", function() {
+    if (gameState.load()) {
+        showScene(gameState.currentScene);
+        saveMessage.textContent = "Saved progress loaded!";
+    } else {
+        saveMessage.textContent = "No valid saved progress found.";
+    }
+});
 
 // Start the game.
 showScene("opening");

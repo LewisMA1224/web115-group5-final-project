@@ -17,16 +17,29 @@ const jungleSound = new Audio("audio/jungleambience.mp3");
 const wrongCodeSound = new Audio("audio/wrongcode.mp3");
 const beaconSuccessSound = new Audio("audio/beaconsuccess.mp3");
 const rescueSound = new Audio("audio/rescuesound.mp3");
+const soundToggle = document.getElementById("sound-toggle");
+
+let soundEnabled = true;
 
 oceanSound.loop = true;
 jungleSound.loop = true;
 
-oceanSound.volume = 0.18;
-jungleSound.volume = 0.18;
-wrongCodeSound.volume = 0.5;
-beaconSuccessSound.volume = 0.6;
-rescueSound.volume = 0.55;
+// Background ambience
+oceanSound.volume = 1.0;
+jungleSound.volume = 0.55;
 
+// Gameplay sound effects
+wrongCodeSound.volume = 0.7;
+beaconSuccessSound.volume = 0.8;
+rescueSound.volume = 1.0;
+const allSounds = [
+    buttonClickSound,
+    oceanSound,
+    jungleSound,
+    wrongCodeSound,
+    beaconSuccessSound,
+    rescueSound
+];
 let activeAmbience = null;
 
 // Track whether the player has found the code card.
@@ -245,6 +258,9 @@ function renderInventory() {
 }
 
 function playEffect(sound) {
+    if (!soundEnabled) {
+    return;
+}
     sound.currentTime = 0;
 
     sound.play().catch(function(error) {
@@ -252,22 +268,60 @@ function playEffect(sound) {
     });
 }
 
+
+
+/* Sound On/Off button */
+soundToggle.addEventListener("click", function() {
+    soundEnabled = !soundEnabled;
+
+    soundToggle.textContent =
+        soundEnabled ? "Sound On" : "Sound Off";
+
+    soundToggle.setAttribute(
+        "aria-pressed",
+        String(!soundEnabled)
+    );
+
+    if (!soundEnabled) {
+        allSounds.forEach(function(sound) {
+            sound.pause();
+            sound.currentTime = 0;
+        });
+    } else if (activeAmbience !== null) {
+        activeAmbience.play().catch(function(error) {
+            console.warn("Could not resume ambience:", error);
+        });
+    }
+});
+
+
+/* Switch background audio based on the current scene */
 function switchAmbience(sceneId) {
+
     const jungleScenes = [
-        "inland", "supplies", "offer", "guide", "leader"
+        "inland",
+        "supplies",
+        "offer",
+        "guide",
+        "leader"
     ];
 
+    // Default to ocean ambience.
     let nextAmbience = oceanSound;
 
+    // Play jungle ambience for community scenes.
     if (jungleScenes.includes(sceneId)) {
         nextAmbience = jungleSound;
     }
 
+    // Stop background ambience at the rescue ending.
     if (sceneId === "rescue") {
         nextAmbience = null;
     }
 
+    // Stop the previous sound when changing environments.
     if (activeAmbience !== nextAmbience) {
+
         if (activeAmbience !== null) {
             activeAmbience.pause();
             activeAmbience.currentTime = 0;
@@ -276,19 +330,28 @@ function switchAmbience(sceneId) {
         activeAmbience = nextAmbience;
     }
 
-    if (activeAmbience !== null && activeAmbience.paused) {
+    // Play ambience only when sound is enabled.
+    if (
+        soundEnabled &&
+        activeAmbience !== null &&
+        activeAmbience.paused
+    ) {
         activeAmbience.play().catch(function(error) {
             console.warn("Ambience could not play:", error);
         });
     }
 }
 
+
+
 // Display the selected scene.
 function showScene(sceneId) {
     const scene = scenes[sceneId];
 
+      // Switch background ambience based on the scene.
     switchAmbience(sceneId);
 
+    // Play the helicopter sound at the rescue ending.
     if (sceneId === "rescue") {
         playEffect(rescueSound);
     }
@@ -329,15 +392,9 @@ scene.choices.forEach(function(choice) {
     button.textContent = choice.label;
 
     button.addEventListener("click", function() {
-
-        buttonClickSound.currentTime = 0;
-
-        buttonClickSound.play().catch(function(error) {
-            console.warn("Audio could not play:", error);
-        });
-
-        showScene(choice.nextScene);
-    });
+    playEffect(buttonClickSound);
+    showScene(choice.nextScene);
+});
 
     choicesContainer.appendChild(button);
 });
@@ -389,10 +446,13 @@ function createCodeForm() {
                 "Find the code card first. Return to the wreckage "
                 + "and build a shelter.";
         } else if (enteredCode !== beaconCode) {
+            playEffect(wrongCodeSound);
+
             message.textContent = "Incorrect code. Check your card and try again.";
-            input.focus();
+            input.focus();  
         } else {
-            showScene("signal");
+            playEffect(beaconSuccessSound);
+            showScene("signal");        
         }
     });
 

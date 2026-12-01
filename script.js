@@ -386,6 +386,13 @@ function showScene(sceneId) {
     // Create this scene's choice buttons.
     // Create this scene's choice buttons.
 scene.choices.forEach(function(choice) {
+    if (
+    sceneId === "codeEntry" &&
+    hasCodeCard &&
+    choice.nextScene === "beach"
+) {
+    return;
+}
     const button = document.createElement("button");
 
     button.type = "button";

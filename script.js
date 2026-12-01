@@ -2,7 +2,9 @@
 
 // Find the HTML elements that display the game.
 const sceneTitle = document.getElementById("scene-title");
-const storyText = document.getElementById("story-text");
+const paragraph1 = document.getElementById("paragraph1");
+const paragraph2 = document.getElementById("paragraph2");
+const paragraph3 = document.getElementById("paragraph3");
 const choicesContainer = document.getElementById("choices");
 const restartButton = document.getElementById("restart-btn");
 const sceneImage = document.getElementById("scene-image");
@@ -240,7 +242,9 @@ function showScene(sceneId) {
     renderInventory();
 
     sceneTitle.textContent = scene.title;
-    storyText.textContent = scene.text;
+    paragraph1.textContent = scene.text;
+    paragraph2.textContent = "";
+    paragraph3.textContent = "";
 
     // Remove the previous choices and form.
     choicesContainer.replaceChildren();

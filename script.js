@@ -287,6 +287,12 @@ function switchAmbience(sceneId) {
 function showScene(sceneId) {
     const scene = scenes[sceneId];
 
+    switchAmbience(sceneId);
+
+    if (sceneId === "rescue") {
+        playEffect(rescueSound);
+    }
+
     // Change the image and its description.
     const imageName = sceneImages[sceneId];
     sceneImage.src = "images/" + imageName + ".png";

@@ -51,9 +51,9 @@ const scenes = {
     // Scene 1
     opening: {
         title: "You Wake on the Beach",
-        text: "Waves wash against the wreckage of your plane. "
-            + "You have survived, but you do not recognize the island. "
-            + "A narrow trail leads inland, while scattered supplies "
+        text: "Waves wash against the wreckage of your plane.",
+        text2: "You have survived, but you do not recognize the island.",
+        text3: "A narrow trail leads inland, while scattered supplies "
             + "lie farther along the beach.",
         choices: [
             { label: "Search inland", nextScene: "inland" },
@@ -64,9 +64,10 @@ const scenes = {
     // Scene 2
     inland: {
         title: "The Island Community",
-        text: "Following the trail, you discover a small community. "
-            + "The residents offer you water and explain that the storm "
-            + "damaged their supplies. They ask if you will help recover "
+        text: "Following the trail, you discover a small community.",
+        text2: "The residents offer you water and explain that the storm "
+            + "damaged their supplies.",
+        text3: "They ask if you will help recover "
             + "what washed onto the shore.",
         choices: [
             { label: "Offer to help", nextScene: "supplies" },
@@ -78,9 +79,11 @@ const scenes = {
     supplies: {
         title: "Recovering Supplies",
         text: "You spend the afternoon carrying food, tools, and "
-            + "materials above the tide line. Working alongside the "
-            + "residents earns their trust. As evening approaches, "
-            + "they invite you to join them.",
+        + "materials above the tide line.",
+
+        text2: "Working alongside the residents earns their trust.",
+
+        text3: "As evening approaches, they invite you to join them.",
         choices: [
             { label: "Accept their invitation", nextScene: "offer" }
         ]
@@ -89,10 +92,10 @@ const scenes = {
     // Scene 4
     offer: {
         title: "A Place to Stay",
-        text: "The community offers you a permanent home. They need "
-            + "someone to encourage residents during difficult times "
-            + "and someone to organize rebuilding efforts. "
-            + "You can stay and help, or continue searching for rescue.",
+        text: "The community offers you a permanent home.",
+        text2: "They need someone to encourage residents during difficult times "
+            + "and someone to organize rebuilding efforts.",
+        text3: "You can stay and help, or continue searching for rescue.",
         choices: [
             { label: "Offer spiritual encouragement", nextScene: "guide" },
             { label: "Lead the rebuilding effort", nextScene: "leader" },
@@ -103,10 +106,12 @@ const scenes = {
     // Scene 5: ending
     guide: {
         title: "Ending: Spiritual Guide",
-        text: "You choose to stay and serve the community through "
-            + "prayer, encouragement, and listening. Over time, "
-            + "the island becomes your home, and the people "
-            + "come to know you as a trusted spiritual guide.",
+        text: "You choose to stay and serve the community through prayer, "
+        + "encouragement, and listening.",
+
+        text2: "Over time, the island becomes your home,",
+
+        text3: "and the people come to know you as a trusted spiritual guide.",
         choices: []
     },
 
@@ -114,9 +119,11 @@ const scenes = {
     leader: {
         title: "Ending: Community Leader",
         text: "You organize teams to rebuild shelters, protect supplies, "
-            + "and prepare for future storms. Your willingness to work "
-            + "alongside everyone earns their respect. "
-            + "You build a new life as a community leader.",
+        + "and prepare for future storms.",
+
+        text2: "Your willingness to work alongside everyone earns their respect.",
+
+        text3: "You build a new life as a community leader.",
         choices: []
     },
 
@@ -124,9 +131,11 @@ const scenes = {
     beach: {
         title: "An Emergency Kit",
         text: "Among the wreckage, you find an emergency kit with "
-            + "a flashlight, rope, and a waterproof container. "
-            + "You can use the supplies to build shelter or "
-            + "continue searching downshore.",
+        + "a flashlight, rope, and a waterproof container.",
+
+        text2: "You can use the supplies to build shelter",
+
+        text3: "or continue searching downshore.",
         choices: [
             { label: "Build a shelter", nextScene: "shelter" },
             { label: "Search downshore", nextScene: "beacon" }
@@ -136,10 +145,10 @@ const scenes = {
     // Scene 8
     shelter: {
         title: "Shelter and a Clue",
-        text: "After building a shelter, you open the waterproof "
-            + "container. Inside is a card labeled DISTRESS BEACON. "
-            + "Its activation code is 4729. You keep the card "
-            + "and notice an antenna farther down the beach.",
+        text: "After building a shelter, you open the waterproof container.",
+        text2: "Inside is a card labeled DISTRESS BEACON. "
+        + "Its activation code is 4729.",
+        text3: "You keep the card and notice an antenna farther down the beach.",
         choices: [
             { label: "Take the card to the beacon", nextScene: "codeCard" }
         ]
@@ -148,9 +157,9 @@ const scenes = {
     // Scene 9
     beacon: {
         title: "The Distress Beacon",
-        text: "You discover a distress beacon beside a weathered "
-            + "antenna. Its power light still works, but the control "
-            + "panel requires a four-digit activation code.",
+        text: "You discover a distress beacon beside a weathered antenna.",
+        text2: "Its power light still works,",
+        text3: "but the control panel requires a four-digit activation code.",
         choices: [
             { label: "Use the control panel", nextScene: "codeEntry" }
         ]
@@ -159,9 +168,9 @@ const scenes = {
     // Scene 10
     codeCard: {
         title: "Ready to Send a Signal",
-        text: "You reach the beacon with the code card. "
-            + "The antenna appears intact, and the control panel "
-            + "is waiting for the four-digit activation code.",
+        text: "You reach the beacon with the code card.",
+        text2: "The antenna appears intact,",
+        text3: "and the control panel is waiting for the four-digit activation code.",
         choices: [
             { label: "Enter the activation code", nextScene: "codeEntry" }
         ]
@@ -170,9 +179,11 @@ const scenes = {
     // Scene 11
     codeEntry: {
         title: "Activate the Beacon",
-        text: "Enter the four-digit code from the emergency kit's card. "
-            + "If you have not found the card, return to the wreckage "
-            + "and build a shelter to examine the supplies.",
+        text: "Enter the four-digit code from the emergency kit's card.",
+
+        text2: "If you have not found the card, return to the wreckage",
+
+        text3: "and build a shelter to examine the supplies.",
         choices: [
             { label: "Return for the clue", nextScene: "beach" }
         ]
@@ -181,9 +192,9 @@ const scenes = {
     // Scene 12
     signal: {
         title: "Distress Signal Sent",
-        text: "The beacon flashes green. A message confirms that "
-            + "your distress signal has been transmitted. "
-            + "You move onto the open beach where rescuers can see you.",
+        text: "The beacon flashes green.",
+        text2: "A message confirms that your distress signal has been transmitted.",
+        text3: "You move onto the open beach where rescuers can see you.",
         choices: [
             { label: "Wait on the open beach", nextScene: "rescue" }
         ]
@@ -192,10 +203,11 @@ const scenes = {
     // Scene 13: ending
     rescue: {
         title: "Ending: Rescued",
-        text: "Hours later, you hear a helicopter approaching. "
-            + "You wave from the open beach as the rescue crew "
-            + "spots you. Thanks to your search and the working "
-            + "beacon, you are finally heading home.",
+        text: "Hours later, you hear a helicopter approaching.",
+
+        text2: "You wave from the open beach as the rescue crew spots you.",
+        text3: "Thanks to your search and the working beacon, "
+        + "you are finally heading home.",
         choices: []
     }
 };
@@ -373,8 +385,8 @@ function showScene(sceneId) {
 
     sceneTitle.textContent = scene.title;
     paragraph1.textContent = scene.text;
-    paragraph2.textContent = "";
-    paragraph3.textContent = "";
+    paragraph2.textContent = scene.text2 || "";
+    paragraph3.textContent = scene.text3 || "";
 
     // Remove the previous choices and form.
     choicesContainer.replaceChildren();

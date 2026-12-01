@@ -11,7 +11,10 @@
 <body>
     <main>
         <h1>Island Survival</h1>
-
+        <button id="sound-toggle" type="button"
+        aria-pressed="false">
+    Sound On
+</button>
         <img
             id="scene-image"
             src="images/beach.png"
@@ -23,7 +26,11 @@
         <section aria-labelledby="scene-title">
             <div aria-live="polite">
                 <h2 id="scene-title"></h2>
-                <p id="story-text"></p>
+                <div id="story-text">
+                <p id="paragraph1"></p>
+                <p id="paragraph2"></p>
+                <p id="paragraph3"></p>
+            </div>
             </div>
 
             <div id="choices"></div>

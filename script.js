@@ -42,8 +42,22 @@ const allSounds = [
 ];
 let activeAmbience = null;
 
-// Track whether the player has found the code card.
-let hasCodeCard = false;
+// Store the player's progress in one object.
+class GameState {
+    constructor() {
+        this.hasCodeCard = false;
+    }
+
+    collectCodeCard() {
+        this.hasCodeCard = true;
+    }
+
+    reset() {
+        this.hasCodeCard = false;
+    }
+}
+
+const gameState = new GameState();
 const beaconCode = "4729";
 
 // These 13 scenes follow the README flowchart.
@@ -247,7 +261,7 @@ function renderInventory() {
     inventoryList.replaceChildren();
     inventoryDetail.textContent = "";
 
-    if (!hasCodeCard) {
+    if (!gameState.hasCodeCard) {
         const emptyMessage = document.createElement("li");
         emptyMessage.textContent = "No items collected yet.";
         inventoryList.appendChild(emptyMessage);
@@ -379,8 +393,8 @@ function showScene(sceneId) {
 
     // Remember when the player finds the code card.
     if (sceneId === "shelter") {
-        hasCodeCard = true;
-    }
+    gameState.collectCodeCard();
+}
     renderInventory();
 
     sceneTitle.textContent = scene.title;
@@ -400,7 +414,7 @@ function showScene(sceneId) {
 scene.choices.forEach(function(choice) {
     if (
     sceneId === "codeEntry" &&
-    hasCodeCard &&
+    gameState.hasCodeCard &&
     choice.nextScene === "beach"
 ) {
     return;
@@ -460,7 +474,7 @@ function createCodeForm() {
         if (!/^[0-9]{4}$/.test(enteredCode)) {
             message.textContent = "Please enter exactly four digits.";
             input.focus();
-        } else if (!hasCodeCard) {
+        } 	else if (!gameState.hasCodeCard) {
             message.textContent =
                 "Find the code card first. Return to the wreckage "
                 + "and build a shelter.";
@@ -488,7 +502,7 @@ function restartGame() {
         return;
     }
 
-    hasCodeCard = false;
+    gameState.reset();
     renderInventory();
     showScene("opening");
 }

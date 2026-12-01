@@ -171,18 +171,18 @@ const scenes = {
 
 // Match every scene to one of the four illustrations.
 const sceneImages = {
-    opening: "beach",
-    inland: "community",
-    supplies: "community",
-    offer: "community",
-    guide: "community",
-    leader: "community",
-    beach: "beach",
-    shelter: "beach",
+    opening: "opening",
+    inland: "inland",
+    supplies: "supplies",
+    offer: "offer",
+    guide: "guide",
+    leader: "leader",
+    beach: "beach-wreckage",
+    shelter: "shelter",
     beacon: "beacon",
-    codeCard: "beacon",
-    codeEntry: "beacon",
-    signal: "beacon",
+    codeCard: "code-card",
+    codeEntry: "code-entry",
+    signal: "signal",
     rescue: "rescue"
 };
 

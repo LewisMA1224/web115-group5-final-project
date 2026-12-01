@@ -46,6 +46,7 @@ let activeAmbience = null;
 class GameState {
     constructor() {
         this.hasCodeCard = false;
+        this.currentScene = "opening";
     }
 
     collectCodeCard() {
@@ -373,6 +374,8 @@ function switchAmbience(sceneId) {
 // Display the selected scene.
 function showScene(sceneId) {
     const scene = scenes[sceneId];
+    
+    gameState.currentScene = sceneId;
 
       // Switch background ambience based on the scene.
     switchAmbience(sceneId);

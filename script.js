@@ -10,6 +10,24 @@ const restartButton = document.getElementById("restart-btn");
 const sceneImage = document.getElementById("scene-image");
 const inventoryList = document.getElementById("inventory-list");
 const inventoryDetail = document.getElementById("inventory-detail");
+const buttonClickSound = new Audio("audio/buttonclick.mp3");
+buttonClickSound.volume = 0.35;
+const oceanSound = new Audio("audio/oceanambience.mp3");
+const jungleSound = new Audio("audio/jungleambience.mp3");
+const wrongCodeSound = new Audio("audio/wrongcode.mp3");
+const beaconSuccessSound = new Audio("audio/beaconsuccess.mp3");
+const rescueSound = new Audio("audio/rescuesound.mp3");
+
+oceanSound.loop = true;
+jungleSound.loop = true;
+
+oceanSound.volume = 0.18;
+jungleSound.volume = 0.18;
+wrongCodeSound.volume = 0.5;
+beaconSuccessSound.volume = 0.6;
+rescueSound.volume = 0.55;
+
+let activeAmbience = null;
 
 // Track whether the player has found the code card.
 let hasCodeCard = false;
@@ -172,7 +190,7 @@ const scenes = {
 // Match every scene to one of the four illustrations.
 const sceneImages = {
     opening: "opening",
-    inland: "inland",
+    inland: "community",
     supplies: "supplies",
     offer: "offer",
     guide: "guide",
@@ -226,6 +244,45 @@ function renderInventory() {
     inventoryList.appendChild(item);
 }
 
+function playEffect(sound) {
+    sound.currentTime = 0;
+
+    sound.play().catch(function(error) {
+        console.warn("Sound could not play:", error);
+    });
+}
+
+function switchAmbience(sceneId) {
+    const jungleScenes = [
+        "inland", "supplies", "offer", "guide", "leader"
+    ];
+
+    let nextAmbience = oceanSound;
+
+    if (jungleScenes.includes(sceneId)) {
+        nextAmbience = jungleSound;
+    }
+
+    if (sceneId === "rescue") {
+        nextAmbience = null;
+    }
+
+    if (activeAmbience !== nextAmbience) {
+        if (activeAmbience !== null) {
+            activeAmbience.pause();
+            activeAmbience.currentTime = 0;
+        }
+
+        activeAmbience = nextAmbience;
+    }
+
+    if (activeAmbience !== null && activeAmbience.paused) {
+        activeAmbience.play().catch(function(error) {
+            console.warn("Ambience could not play:", error);
+        });
+    }
+}
+
 // Display the selected scene.
 function showScene(sceneId) {
     const scene = scenes[sceneId];
@@ -233,6 +290,10 @@ function showScene(sceneId) {
     // Change the image and its description.
     const imageName = sceneImages[sceneId];
     sceneImage.src = "images/" + imageName + ".png";
+    document.querySelector("main").style.setProperty(
+    "--scene-bg",
+    'url("images/' + imageName + '.png")'
+);
     sceneImage.alt = imageDescriptions[imageName];
 
     // Remember when the player finds the code card.
@@ -254,18 +315,26 @@ function showScene(sceneId) {
     }
 
     // Create this scene's choice buttons.
-    scene.choices.forEach(function(choice) {
-        const button = document.createElement("button");
+    // Create this scene's choice buttons.
+scene.choices.forEach(function(choice) {
+    const button = document.createElement("button");
 
-        button.type = "button";
-        button.textContent = choice.label;
+    button.type = "button";
+    button.textContent = choice.label;
 
-        button.addEventListener("click", function() {
-            showScene(choice.nextScene);
+    button.addEventListener("click", function() {
+
+        buttonClickSound.currentTime = 0;
+
+        buttonClickSound.play().catch(function(error) {
+            console.warn("Audio could not play:", error);
         });
 
-        choicesContainer.appendChild(button);
+        showScene(choice.nextScene);
     });
+
+    choicesContainer.appendChild(button);
+});
 
     sceneTitle.tabIndex = -1;
     sceneTitle.focus();

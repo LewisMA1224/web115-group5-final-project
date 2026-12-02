@@ -51,6 +51,7 @@ class GameState {
     constructor() {
         this.hasCodeCard = false;
         this.currentScene = "opening";
+    
     }
 
     collectCodeCard() {
@@ -80,7 +81,9 @@ class GameState {
         return false;
     }
 }
-
+collectCodeCard() {
+    this.hasCodeCard = true;
+}
 load() {
     try {
         const json = localStorage.getItem("islandSurvivalSave");

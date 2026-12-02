@@ -578,5 +578,38 @@ loadButton.addEventListener("click", function() {
     }
 });
 
+// Allow players to select story choices using number keys.
+document.addEventListener("keydown", function(event) {
+
+    // Do not interfere when the player is typing in a form.
+    if (
+        event.target instanceof HTMLElement &&
+        (event.target.matches("input, textarea, select") ||
+         event.target.isContentEditable)
+    ) {
+        return;
+    }
+
+    // Ignore shortcuts such as Ctrl+1 and Alt+1.
+    if (event.ctrlKey || event.altKey || event.metaKey ||
+        event.shiftKey || event.repeat) {
+        return;
+    }
+
+    // Convert keys 1, 2, and 3 into choice indexes 0, 1, and 2.
+    const choiceIndex = Number(event.key) - 1;
+
+    if (!["1", "2", "3"].includes(event.key)) {
+        return;
+    }
+
+    // Find only the story choice buttons.
+    const buttons = choicesContainer.querySelectorAll(":scope > button");
+
+    if (buttons[choiceIndex]) {
+        buttons[choiceIndex].click();
+    }
+});
+
 // Start the game.
 showScene("opening");

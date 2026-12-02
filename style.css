@@ -489,3 +489,12 @@ section[aria-labelledby="scene-title"] {
 #restart-btn {
     align-self: flex-start;
 }
+
+#keyboard-hint {
+    font-size: 0.9rem;
+    color: #f2ca82;
+}
+
+#keyboard-hint[hidden] {
+    display: none;
+}

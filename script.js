@@ -21,6 +21,7 @@ const wrongCodeSound = new Audio("audio/wrongcode.mp3");
 const beaconSuccessSound = new Audio("audio/beaconsuccess.mp3");
 const rescueSound = new Audio("audio/rescuesound.mp3");
 const soundToggle = document.getElementById("sound-toggle");
+const keyboardHint = document.getElementById("keyboard-hint");
 
 let soundEnabled = true;
 
@@ -456,7 +457,7 @@ function showScene(sceneId) {
 
     // Remove the previous choices and form.
     choicesContainer.replaceChildren();
-
+    keyboardHint.hidden = scene.choices.length === 0;
     if (sceneId === "codeEntry") {
         createCodeForm();
     }

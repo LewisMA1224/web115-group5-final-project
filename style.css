@@ -524,10 +524,6 @@ section[aria-labelledby="scene-title"] {
     color: #ffffff;
 }
 
-#status-bar p {
-    margin: 0;
-}
-
 #health-display {
     color: #ffe1a8;
 }
@@ -545,7 +541,6 @@ section[aria-labelledby="scene-title"] {
     color: #d8e6ea;
 }
 
-/* Hover / focus tooltip positioned cleanly without covering the full screen */
 .image-tooltip {
     position: fixed;
     top: 72px;

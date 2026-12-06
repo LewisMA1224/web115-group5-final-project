@@ -53,7 +53,7 @@ const allSounds = [
 ];
 let activeAmbience = null;
 
-// Cookie helper functions
+// Cookie helpers using document.cookie
 function setCookie(name, value, days = 7) {
     const maxAge = days * 24 * 60 * 60;
     document.cookie =
@@ -61,11 +61,11 @@ function setCookie(name, value, days = 7) {
 }
 
 function getCookie(name) {
-    const target = `${encodeURIComponent(name)}=`;
+    const prefix = `${encodeURIComponent(name)}=`;
     const parts = document.cookie ? document.cookie.split("; ") : [];
-    for (const part of parts) {
-        if (part.startsWith(target)) {
-            return decodeURIComponent(part.slice(target.length));
+    for (let i = 0; i < parts.length; i += 1) {
+        if (parts[i].startsWith(prefix)) {
+            return decodeURIComponent(parts[i].slice(prefix.length));
         }
     }
     return null;
@@ -98,15 +98,17 @@ class SurvivalJournal {
         this.entries = Array.isArray(entries) ? [...entries] : [];
     }
 
-    recordScene(sceneId, sceneTitleText) {
-        const alreadyLogged = this.entries.some((entry) => entry.sceneId === sceneId);
-        if (!alreadyLogged) {
-            this.entries.push({
-                sceneId,
-                title: sceneTitleText,
-                step: this.entries.length + 1
-            });
+    recordScene(sceneId, titleText) {
+        for (let i = 0; i < this.entries.length; i += 1) {
+            if (this.entries[i].sceneId === sceneId) {
+                return;
+            }
         }
+        this.entries.push({
+            sceneId,
+            title: titleText,
+            step: this.entries.length + 1
+        });
     }
 
     reset() {
@@ -114,7 +116,7 @@ class SurvivalJournal {
     }
 }
 
-// Class 4: Manages countdown ticks (setInterval) and timeout consequence (setTimeout).
+// Class 4: Handles setInterval countdown ticks and setTimeout expiration consequence.
 class BeaconCountdown {
     constructor() {
         this.intervalId = null;
@@ -132,13 +134,11 @@ class BeaconCountdown {
 
         this.intervalId = window.setInterval(() => {
             this.remainingSeconds -= 1;
-            if (this.remainingSeconds > 0 && typeof onTick === "function") {
-                onTick(this.remainingSeconds);
-            } else if (this.remainingSeconds <= 0) {
-                this.remainingSeconds = 0;
-                if (typeof onTick === "function") {
-                    onTick(0);
-                }
+            const shownValue = Math.max(0, this.remainingSeconds);
+            if (typeof onTick === "function") {
+                onTick(shownValue);
+            }
+            if (this.remainingSeconds <= 0) {
                 this.clearIntervalOnly();
             }
         }, 1000);
@@ -168,7 +168,7 @@ class BeaconCountdown {
     }
 }
 
-// Class 1: Store the player's progress and coordinate helper objects.
+// Class 1: Store the player's progress in one object.
 class GameState {
     constructor() {
         this.hasCodeCard = false;
@@ -216,15 +216,15 @@ class GameState {
     load() {
         try {
             const json = localStorage.getItem("islandSurvivalSave");
+
             if (json === null) {
                 return false;
             }
 
             const progress = JSON.parse(json);
-            if (
-                !Object.hasOwn(scenes, progress.currentScene) ||
-                typeof progress.hasCodeCard !== "boolean"
-            ) {
+
+            if (!Object.hasOwn(scenes, progress.currentScene) ||
+                typeof progress.hasCodeCard !== "boolean") {
                 return false;
             }
 
@@ -237,6 +237,7 @@ class GameState {
             this.journal = new SurvivalJournal(
                 Array.isArray(progress.journalEntries) ? progress.journalEntries : []
             );
+
             return true;
         } catch (error) {
             console.warn("Could not load saved progress:", error);
@@ -437,7 +438,7 @@ const sceneImages = {
     rescue: "rescue"
 };
 
-// Provide descriptions for all image keys so alt and hover tooltips stay populated.
+// Describe what each illustration shows.
 const imageDescriptions = {
     opening: "Plane wreckage and emergency supplies on a tropical beach.",
     beach: "Plane wreckage and emergency supplies on a tropical beach.",
@@ -455,17 +456,13 @@ const imageDescriptions = {
     rescue: "A survivor waving toward an approaching rescue helicopter."
 };
 
-// Hover & focus tooltip logic for scene image
 function showImageTooltip() {
     if (!imageTooltip || !sceneImage) {
         return;
     }
-    const currentKey = sceneImages[gameState.currentScene] || "opening";
-    const description =
-        imageDescriptions[currentKey] ||
-        sceneImage.alt ||
-        "Island survival scene illustration.";
-    imageTooltip.textContent = `Scene view: ${description}`;
+    const key = sceneImages[gameState.currentScene] || "opening";
+    const description = imageDescriptions[key] || sceneImage.alt || "Scene illustration.";
+    imageTooltip.textContent = `Scene Tooltip: ${description}`;
     imageTooltip.hidden = false;
 }
 
@@ -477,14 +474,13 @@ function hideImageTooltip() {
 }
 
 if (sceneImage) {
-    sceneImage.addEventListener("mouseenter", showImageTooltip);
-    sceneImage.addEventListener("mouseleave", hideImageTooltip);
+    sceneImage.addEventListener("mouseover", showImageTooltip);
+    sceneImage.addEventListener("mouseout", hideImageTooltip);
     sceneImage.addEventListener("focus", showImageTooltip);
     sceneImage.addEventListener("blur", hideImageTooltip);
 }
 
-// Render health, score, and cookie status
-function renderStatsAndCookies() {
+function renderStatusAndCookies() {
     if (healthDisplay) {
         healthDisplay.textContent = `Health: ${gameState.stats.health}`;
     }
@@ -499,7 +495,6 @@ function renderStatsAndCookies() {
     }
 }
 
-// Render Survival Journal
 function renderJournal() {
     if (!journalList) {
         return;
@@ -509,16 +504,17 @@ function renderJournal() {
 
     if (gameState.journal.entries.length === 0) {
         const emptyItem = document.createElement("li");
-        emptyItem.textContent = "No scenes logged yet.";
+        emptyItem.textContent = "No visited scenes logged yet.";
         journalList.appendChild(emptyItem);
         return;
     }
 
-    gameState.journal.entries.forEach((entry) => {
-        const li = document.createElement("li");
-        li.textContent = `${entry.step}. ${entry.title}`;
-        journalList.appendChild(li);
-    });
+    for (let i = 0; i < gameState.journal.entries.length; i += 1) {
+        const entry = gameState.journal.entries[i];
+        const item = document.createElement("li");
+        item.textContent = `${entry.step}. ${entry.title}`;
+        journalList.appendChild(item);
+    }
 }
 
 // Inventory display
@@ -637,7 +633,7 @@ function updateTimerDisplay(secondsLeft, active = true) {
         return;
     }
     timerDisplay.hidden = false;
-    timerDisplay.textContent = `Beacon Window: ${secondsLeft}s`;
+    timerDisplay.textContent = `Beacon Countdown: ${secondsLeft}s`;
 }
 
 // Display the selected scene.
@@ -647,7 +643,6 @@ function showScene(sceneId) {
         return;
     }
 
-    // Clear any active countdown whenever leaving a timed scene.
     beaconCountdown.clear();
     updateTimerDisplay(0, false);
 
@@ -682,7 +677,7 @@ function showScene(sceneId) {
 
     gameState.journal.recordScene(sceneId, scene.title);
 
-    renderStatsAndCookies();
+    renderStatusAndCookies();
     renderInventory();
     renderJournal();
 
@@ -702,14 +697,13 @@ function showScene(sceneId) {
                 updateTimerDisplay(secondsLeft, true);
             },
             () => {
-                // Consequence when countdown expires: lose health & return to beach.
                 playEffect(wrongCodeSound);
                 gameState.stats.adjustHealth(-20);
                 gameState.stats.addScore(-10);
-                renderStatsAndCookies();
+                renderStatusAndCookies();
                 showScene("beach");
                 saveMessage.textContent =
-                    "Time ran out at the beacon! You lost 20 health and fell back to the beach.";
+                    "Time ran out at the beacon! You lost 20 health and returned to the beach.";
             }
         );
     }
@@ -724,6 +718,7 @@ function showScene(sceneId) {
         }
 
         const button = document.createElement("button");
+
         button.type = "button";
         button.textContent = choice.label;
 
@@ -749,6 +744,7 @@ function createCodeForm() {
     label.htmlFor = "beacon-code";
     label.textContent = "Four-digit activation code:";
 
+    // Text input preserves codes that could start with zero.
     const input = document.createElement("input");
     input.id = "beacon-code";
     input.type = "text";
@@ -781,9 +777,8 @@ function createCodeForm() {
         } else if (enteredCode !== beaconCode) {
             playEffect(wrongCodeSound);
             gameState.stats.adjustHealth(-10);
-            renderStatsAndCookies();
-            message.textContent =
-                "Incorrect code (-10 health). Check your card and try again.";
+            renderStatusAndCookies();
+            message.textContent = "Incorrect code (-10 health). Check your card and try again.";
             input.focus();
         } else {
             beaconCountdown.clear();
@@ -809,7 +804,7 @@ function restartGame() {
     beaconCountdown.clear();
     gameState.reset();
     saveMessage.textContent = "";
-    renderStatsAndCookies();
+    renderStatusAndCookies();
     renderInventory();
     renderJournal();
     showScene("opening");
@@ -819,7 +814,7 @@ restartButton.addEventListener("click", restartGame);
 
 saveButton.addEventListener("click", function() {
     if (gameState.save()) {
-        renderStatsAndCookies();
+        renderStatusAndCookies();
         saveMessage.textContent = "Progress saved successfully!";
     } else {
         saveMessage.textContent = "Could not save progress.";

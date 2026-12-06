@@ -15,24 +15,22 @@
         </button>
 
         <section id="status-bar" aria-label="Survival status">
-            <p id="health-display" role="status">Health: 100</p>
-            <p id="score-display" role="status">Score: 0</p>
-            <p id="timer-display" role="status" hidden></p>
-            <p id="cookie-status" role="status"></p>
+            <span id="health-display" role="status">Health: 100</span>
+            <span id="score-display" role="status">Score: 0</span>
+            <span id="timer-display" role="status" hidden></span>
+            <span id="cookie-status" role="status"></span>
         </section>
 
-        <div id="scene-image-wrapper" class="image-wrapper">
-            <img
-                id="scene-image"
-                src="images/opening.png"
-                alt="Plane wreckage and emergency supplies on a tropical beach."
-                width="1536"
-                height="1024"
-                tabindex="0"
-                aria-describedby="image-tooltip"
-            >
-            <div id="image-tooltip" class="image-tooltip" role="tooltip" hidden></div>
-        </div>
+        <img
+            id="scene-image"
+            src="images/beach.png"
+            alt="Plane wreckage and emergency supplies on a tropical beach."
+            width="1536"
+            height="1024"
+            tabindex="0"
+            aria-describedby="image-tooltip"
+        >
+        <div id="image-tooltip" class="image-tooltip" role="tooltip" hidden></div>
 
         <section aria-labelledby="scene-title">
             <div aria-live="polite">

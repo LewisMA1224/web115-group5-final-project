@@ -498,3 +498,131 @@ section[aria-labelledby="scene-title"] {
 #keyboard-hint[hidden] {
     display: none;
 }
+
+/* ==================================================
+   SURVIVAL STATUS, TOOLTIP & JOURNAL
+   ================================================== */
+
+#status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+
+    width: 100%;
+    max-width: 760px;
+
+    padding: 10px 16px;
+
+    background: rgba(5, 25, 33, 0.88);
+    border: 1px solid rgba(245, 203, 132, 0.35);
+    border-radius: 10px;
+    backdrop-filter: blur(8px);
+
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+#status-bar p {
+    margin: 0;
+}
+
+#health-display {
+    color: #ffe1a8;
+}
+
+#score-display {
+    color: #f5cb84;
+}
+
+#timer-display {
+    color: #ffb86c;
+}
+
+#cookie-status {
+    font-weight: normal;
+    color: #d8e6ea;
+}
+
+/* Hover / focus tooltip positioned cleanly without covering the full screen */
+.image-tooltip {
+    position: fixed;
+    top: 72px;
+    right: 24px;
+    z-index: 20;
+
+    max-width: min(340px, calc(100vw - 48px));
+    padding: 10px 14px;
+
+    background: rgba(5, 25, 33, 0.96);
+    color: #ffffff;
+    border: 1px solid #f5cb84;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+
+    font-size: 14px;
+    line-height: 1.4;
+    pointer-events: none;
+}
+
+#journal-section {
+    width: 100%;
+    max-width: 760px;
+
+    margin: 0;
+    padding: 10px 16px;
+
+    background: rgba(5, 25, 33, 0.88);
+    border: 1px solid rgba(245, 203, 132, 0.25);
+    border-radius: 10px;
+    backdrop-filter: blur(8px);
+}
+
+#journal-section h2 {
+    margin: 0;
+    font-size: 17px;
+    color: #f5cb84;
+}
+
+#journal-list {
+    margin: 6px 0;
+    padding-left: 22px;
+    font-size: 14px;
+    color: #ffffff;
+}
+
+#journal-list li {
+    margin-bottom: 4px;
+}
+
+#save-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#save-message {
+    margin: 0;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffe1a8;
+}
+
+#save-message:empty {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .image-tooltip {
+        top: auto;
+        bottom: 16px;
+        right: 12px;
+        left: 12px;
+        max-width: none;
+    }
+
+    #save-controls button {
+        flex: 1 1 140px;
+    }
+}

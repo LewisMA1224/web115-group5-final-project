@@ -26,7 +26,6 @@ Our game is a text-based interactive survival adventure set on a remote island a
 - *Object-Oriented Classes:* Organizes game state, stats, journal entries, and countdown timers with dedicated JavaScript classes.
 - *Image Hover Tooltip:* Displays a descriptive tooltip on `mouseover`/`mouseout` (and `focus`/`blur`) for the current scene illustration.
 
-## Story Flowchart
 
 ## Story Flowchart
 

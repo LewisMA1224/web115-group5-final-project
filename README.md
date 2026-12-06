@@ -17,6 +17,17 @@ Our game is a text-based interactive survival adventure set on a remote island a
 - **Code Input & Retry Loop:** When you reach the beacon, you have to enter the four-character code. If you enter the wrong code or don't have it yet, the game lets you try again or head back to look for the clue. Entering the right code sends out the distress signal and unlocks the Rescue ending.
 - **Replayability:** At the end of any path, players can restart from the beginning to try different choices and see all three endings.
 
+## Added Mechanics & Technical Features
+
+- *Survival Status (Health & Score):* Tracks player health and survival score across scenes, updating on key discoveries, endings, and beacon mistakes/timeouts.
+- *Survival Journal:* Logs visited scenes in order using a loop so players can see where they have been during their playthrough.
+- *Countdown Timer & Consequence:* Uses `setInterval` and `setTimeout` on the beacon code screen to tick down a live timer and trigger a health/score penalty and return to the beach if time expires.
+- *Cookies & JSON Save/Load:* Uses `document.cookie` helpers (`setCookie` / `getCookie`) to track ending/save cookies alongside `localStorage` JSON serialization (`JSON.stringify()` / `JSON.parse()`) wrapped in `try-catch` error handling.
+- *Object-Oriented Classes:* Organizes game state, stats, journal entries, and countdown timers with dedicated JavaScript classes.
+- *Image Hover Tooltip:* Displays a descriptive tooltip on `mouseover`/`mouseout` (and `focus`/`blur`) for the current scene illustration.
+
+## Story Flowchart
+
 ## Story Flowchart
 
 ```mermaid
